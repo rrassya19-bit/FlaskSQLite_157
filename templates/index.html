@@ -1,0 +1,58 @@
+<!DOCTYPE html>  {# menyatakan tipe dokumen HTML5 #}
+<html lang="id">  {# membuka dokumen dengan bahasa Indonesia #}
+<head>  {# membuka bagian kepala dokumen #}
+    <meta charset="UTF-8">  {# mengatur karakter UTF-8 #}
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  {# mengatur tampilan di perangkat mobile #}
+    <title>Daftar Buku</title>  {# mengatur judul tab browser #}
+    <link rel="preconnect" href="https://fonts.googleapis.com">  {# menyiapkan koneksi ke Google Fonts #}
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>  {# menyiapkan koneksi ke file font #}
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&amp;family=Zilla+Slab:wght@500;600&amp;display=swap" rel="stylesheet">  {# memuat font Source Sans 3 dan Zilla Slab #}
+    <link rel="stylesheet" href="/static/style.css">  {# memanggil file CSS utama #}
+</head>  {# menutup bagian kepala dokumen #}
+<body>  {# membuka bagian isi halaman #}
+<main class="halaman">  {# membuat wadah utama halaman #}
+    <header class="kepala-halaman">  {# membuat bagian judul dan tombol tambah #}
+        <div>  {# membuat wadah teks judul #}
+            <h1>Daftar Buku</h1>  {# menampilkan judul halaman #}
+            <p class="keterangan">Katalog buku perpustakaan</p>  {# menampilkan keterangan halaman #}
+        </div>  {# menutup wadah teks judul #}
+        <a href="/add" class="tombol utama">Tambah Buku</a>  {# membuat tombol menuju halaman tambah #}
+    </header>  {# menutup bagian judul dan tombol tambah #}
+
+    <section class="katalog">  {# membuat wadah katalog buku #}
+        <form method="get" action="/" class="form-cari" role="search">  {# membuat form pencarian dengan metode GET #}
+            <label for="q">Cari buku</label>  {# membuat label untuk input pencarian #}
+            <div class="baris-cari">  {# membuat baris input dan tombol pencarian #}
+                <input type="search" id="q" name="q" value="{{ q }}" placeholder="Judul atau penulis">  {# membuat input pencarian yang menyimpan kata kunci #}
+                <button type="submit" class="tombol utama">Cari</button>  {# membuat tombol untuk menjalankan pencarian #}
+                <a href="/" class="tombol">Reset</a>  {# membuat tautan untuk menghapus pencarian #}
+            </div>  {# menutup baris pencarian #}
+        </form>  {# menutup form pencarian #}
+
+        {% if books %}  {# memeriksa apakah ada buku untuk ditampilkan #}
+        <ol class="daftar-buku">  {# membuat daftar baris katalog buku #}
+            {% for b in books %}  {# mengulang setiap buku hasil pencarian #}
+            <li class="baris-buku">  {# membuat satu baris katalog buku #}
+                <span class="nomor-buku">{{ loop.index }}</span>  {# menampilkan nomor urut buku #}
+                <div class="isi-buku">  {# membuat wadah judul dan penulis #}
+                    <h2 class="judul-buku">{{ b['judul'] }}</h2>  {# menampilkan judul buku #}
+                    <p class="penulis-buku">{{ b['penulis'] }}</p>  {# menampilkan nama penulis #}
+                </div>  {# menutup wadah judul dan penulis #}
+                <div class="aksi-buku">  {# membuat wadah tombol tindakan #}
+                    <a href="/edit/{{ b['id'] }}" class="tombol kecil">Ubah</a>  {# membuat tautan untuk mengubah buku #}
+                    <form method="post" action="/delete/{{ b['id'] }}" class="form-hapus">  {# membuat form hapus dengan metode POST #}
+                        <button type="submit" class="tombol kecil hapus">Hapus</button>  {# membuat tombol untuk menghapus buku #}
+                    </form>  {# menutup form hapus #}
+                </div>  {# menutup wadah tombol tindakan #}
+            </li>  {# menutup satu baris katalog buku #}
+            {% endfor %}  {# menutup perulangan buku #}
+        </ol>  {# menutup daftar baris katalog buku #}
+        {% elif q %}  {# memeriksa apakah pencarian tidak menemukan buku #}
+        <p class="kosong">Tidak ada buku yang cocok dengan pencarian.</p>  {# menampilkan pesan pencarian tanpa hasil #}
+        {% else %}  {# pilihan jika memang belum ada data buku #}
+        <p class="kosong">Belum ada buku.</p>  {# menampilkan pesan daftar buku masih kosong #}
+        {% endif %}  {# menutup kondisi tampilan buku #}
+    </section>  {# menutup wadah katalog buku #}
+</main>  {# menutup wadah utama halaman #}
+</body>  {# menutup bagian isi halaman #}
+</html>  {# menutup dokumen HTML #}

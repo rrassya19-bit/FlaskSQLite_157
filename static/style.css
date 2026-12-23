@@ -1,0 +1,305 @@
+* {  /* mengatur semua elemen halaman */
+    margin: 0;  /* menghapus margin bawaan */
+    padding: 0;  /* menghapus padding bawaan */
+    box-sizing: border-box;  /* menghitung ukuran termasuk border */
+}  /* menutup aturan semua elemen */
+
+body {  /* mengatur tampilan halaman */
+    background: #f4f3ef;  /* memberi latar putih keabuan */
+    color: #22211e;  /* memberi warna teks hampir hitam */
+    font-family: "Source Sans 3", "Segoe UI", Tahoma, sans-serif;  /* mengatur font isi dengan cadangan */
+    font-size: 16px;  /* mengatur ukuran teks utama */
+    line-height: 1.5;  /* mengatur jarak antar baris teks */
+    min-height: 100vh;  /* mengatur tinggi minimal setinggi layar */
+    padding: 36px 20px 48px;  /* memberi jarak luar halaman */
+}  /* menutup aturan halaman */
+
+h1,  /* memilih semua judul utama */
+h2 {  /* memilih semua judul bagian */
+    font-family: "Zilla Slab", Georgia, "Times New Roman", serif;  /* mengatur font judul dengan cadangan */
+    font-weight: 600;  /* membuat judul cukup tebal */
+    line-height: 1.2;  /* mengatur jarak antar baris judul */
+}  /* menutup aturan font judul */
+
+a {  /* mengatur semua tautan */
+    color: #1f513a;  /* memberi warna aksen hijau tua */
+}  /* menutup aturan tautan */
+
+button,  /* memilih semua tombol */
+input {  /* memilih semua input */
+    font: inherit;  /* memakai font yang sama dengan halaman */
+}  /* menutup aturan font kontrol */
+
+a:focus-visible,  /* menandai fokus keyboard pada tautan */
+button:focus-visible,  /* menandai fokus keyboard pada tombol */
+input:focus-visible {  /* menandai fokus keyboard pada input */
+    outline: 3px solid #1f513a;  /* memberi garis fokus hijau tua */
+    outline-offset: 2px;  /* memberi jarak garis fokus */
+}  /* menutup aturan fokus keyboard */
+
+.halaman {  /* mengatur wadah utama halaman */
+    width: 100%;  /* mengatur lebar penuh */
+    max-width: 880px;  /* membatasi lebar halaman */
+    margin: 0 auto;  /* menempatkan halaman di tengah */
+}  /* menutup aturan wadah utama */
+
+.halaman.sempit {  /* mengatur wadah halaman form */
+    max-width: 560px;  /* membatasi lebar halaman form */
+}  /* menutup aturan wadah form */
+
+.kepala-halaman {  /* mengatur bagian judul halaman */
+    display: flex;  /* menyusun judul dan tombol berdampingan */
+    justify-content: space-between;  /* memisahkan judul dan tombol ke dua sisi */
+    align-items: flex-start;  /* menyejajarkan isi dari atas */
+    gap: 16px;  /* memberi jarak antara judul dan tombol */
+    flex-wrap: wrap;  /* membungkus isi jika ruang sempit */
+    margin-bottom: 24px;  /* memberi jarak bawah bagian judul */
+}  /* menutup aturan bagian judul */
+
+h1 {  /* mengatur judul halaman */
+    font-size: 32px;  /* mengatur ukuran judul halaman */
+    color: #1c1b18;  /* memberi warna judul hampir hitam */
+    text-align: left;  /* menyejajarkan judul ke kiri */
+}  /* menutup aturan judul halaman */
+
+.keterangan {  /* mengatur teks keterangan halaman */
+    margin-top: 4px;  /* memberi jarak atas keterangan */
+    color: #615e57;  /* memberi warna teks keterangan */
+    font-size: 15px;  /* mengatur ukuran teks keterangan */
+}  /* menutup aturan teks keterangan */
+
+.tombol {  /* mengatur tampilan dasar tombol dan tautan tombol */
+    display: inline-flex;  /* membuat tombol sejajar dengan teks */
+    align-items: center;  /* menyejajarkan isi tombol secara vertikal */
+    justify-content: center;  /* menyejajarkan isi tombol ke tengah */
+    min-height: 38px;  /* memberi tinggi minimal tombol */
+    padding: 7px 14px;  /* memberi jarak dalam tombol */
+    border: 1px solid #c8c5bd;  /* memberi garis tepi tombol */
+    border-radius: 4px;  /* membuat sudut tombol sedikit membulat */
+    background: #ffffff;  /* memberi latar putih pada tombol */
+    color: #22211e;  /* memberi warna teks tombol */
+    font-size: 15px;  /* mengatur ukuran teks tombol */
+    font-weight: 600;  /* membuat teks tombol tebal */
+    line-height: 1.2;  /* mengatur jarak antar baris teks tombol */
+    text-decoration: none;  /* menghilangkan garis bawah tautan tombol */
+    cursor: pointer;  /* mengubah kursor menjadi tangan */
+}  /* menutup aturan dasar tombol */
+
+.tombol:hover {  /* mengatur tombol saat disorot kursor */
+    background: #efeee9;  /* mengubah latar tombol menjadi abu terang */
+}  /* menutup aturan tombol disorot */
+
+.tombol.utama {  /* mengatur tombol utama */
+    border-color: #1f513a;  /* menyamakan garis tepi dengan warna aksen */
+    background: #1f513a;  /* memberi latar hijau tua */
+    color: #ffffff;  /* memberi warna teks putih */
+}  /* menutup aturan tombol utama */
+
+.tombol.utama:hover {  /* mengatur tombol utama saat disorot kursor */
+    border-color: #173d2b;  /* menggelapkan garis tepi tombol utama */
+    background: #173d2b;  /* menggelapkan latar tombol utama */
+}  /* menutup aturan tombol utama disorot */
+
+.tombol.kecil {  /* mengatur tombol berukuran kecil */
+    min-height: 32px;  /* memberi tinggi minimal lebih kecil */
+    padding: 5px 11px;  /* memberi jarak dalam lebih rapat */
+    font-size: 14px;  /* mengatur ukuran teks lebih kecil */
+}  /* menutup aturan tombol kecil */
+
+.tombol.hapus {  /* mengatur tombol hapus */
+    border-color: #a32b21;  /* memberi garis tepi merah pada tombol hapus */
+    background: #a32b21;  /* memberi latar merah pada tombol hapus */
+    color: #ffffff;  /* memberi warna teks putih */
+}  /* menutup aturan tombol hapus */
+
+.tombol.hapus:hover {  /* mengatur tombol hapus saat disorot kursor */
+    border-color: #842218;  /* menggelapkan garis tepi tombol hapus */
+    background: #842218;  /* menggelapkan latar tombol hapus */
+}  /* menutup aturan tombol hapus disorot */
+
+.katalog {  /* mengatur wadah katalog buku */
+    background: #ffffff;  /* memberi latar putih pada katalog */
+    border: 1px solid #d9d6ce;  /* memberi garis tepi tipis katalog */
+    border-radius: 4px;  /* membuat sudut katalog sedikit membulat */
+}  /* menutup aturan wadah katalog */
+
+.form-cari {  /* mengatur pencarian di bagian atas katalog */
+    padding: 14px 18px;  /* memberi jarak dalam form pencarian */
+    border-bottom: 1px solid #d9d6ce;  /* memberi garis pemisah dengan daftar */
+    background: #faf9f6;  /* memberi latar putih keabuan pada pencarian */
+    border-radius: 4px 4px 0 0;  /* mengikuti sudut atas katalog */
+}  /* menutup aturan form pencarian */
+
+.form-cari label {  /* mengatur label input pencarian */
+    display: block;  /* membuat label menempati baris sendiri */
+    margin-bottom: 6px;  /* memberi jarak bawah label */
+    color: #3d3b36;  /* memberi warna teks label */
+    font-size: 14px;  /* mengatur ukuran teks label */
+    font-weight: 600;  /* membuat teks label tebal */
+}  /* menutup aturan label pencarian */
+
+.baris-cari {  /* mengatur baris input dan tombol pencarian */
+    display: flex;  /* menyusun input dan tombol berdampingan */
+    align-items: center;  /* menyejajarkan isi baris secara vertikal */
+    gap: 8px;  /* memberi jarak antar kontrol pencarian */
+    flex-wrap: wrap;  /* membungkus kontrol jika ruang sempit */
+}  /* menutup aturan baris pencarian */
+
+.baris-cari input {  /* mengatur input pencarian */
+    flex: 1 1 220px;  /* membuat input mengisi ruang tersisa */
+    min-width: 0;  /* mencegah input meluber di layar sempit */
+    min-height: 38px;  /* menyamakan tinggi input dengan tombol */
+    padding: 7px 11px;  /* memberi jarak dalam input */
+    border: 1px solid #c8c5bd;  /* memberi garis tepi input */
+    border-radius: 4px;  /* membuat sudut input sedikit membulat */
+    background: #ffffff;  /* memberi latar putih pada input */
+    color: #22211e;  /* memberi warna teks input */
+}  /* menutup aturan input pencarian */
+
+.baris-cari input::placeholder {  /* mengatur teks contoh di input pencarian */
+    color: #77736a;  /* memberi warna abu pada teks contoh */
+}  /* menutup aturan teks contoh pencarian */
+
+.daftar-buku {  /* mengatur daftar baris katalog */
+    list-style: none;  /* menghilangkan penanda daftar bawaan */
+}  /* menutup aturan daftar katalog */
+
+.baris-buku {  /* mengatur satu baris katalog buku */
+    display: grid;  /* menyusun nomor, isi buku, dan aksi dalam baris */
+    grid-template-columns: 30px minmax(0, 1fr) auto;  /* mengatur lebar kolom baris katalog */
+    gap: 12px;  /* memberi jarak antar bagian baris */
+    align-items: start;  /* menyejajarkan isi baris dari atas */
+    padding: 13px 18px;  /* memberi jarak dalam baris katalog */
+    border-bottom: 1px solid #e3e0d9;  /* memberi garis tipis pemisah baris */
+}  /* menutup aturan baris katalog */
+
+.baris-buku:last-child {  /* memilih baris katalog terakhir */
+    border-bottom: none;  /* menghilangkan garis bawah baris terakhir */
+}  /* menutup aturan baris terakhir */
+
+.nomor-buku {  /* mengatur nomor urut buku */
+    color: #77736a;  /* memberi warna abu pada nomor */
+    font-size: 14px;  /* mengatur ukuran nomor buku */
+    line-height: 1.5;  /* menyejajarkan nomor dengan judul */
+}  /* menutup aturan nomor buku */
+
+.isi-buku {  /* mengatur wadah judul dan penulis */
+    min-width: 0;  /* mencegah teks panjang meluber */
+}  /* menutup aturan wadah isi buku */
+
+.judul-buku {  /* mengatur judul buku pada baris katalog */
+    font-size: 20px;  /* mengatur ukuran judul buku */
+    color: #1c1b18;  /* memberi warna judul buku */
+    overflow-wrap: anywhere;  /* memotong kata panjang agar tidak meluber */
+}  /* menutup aturan judul buku */
+
+.penulis-buku {  /* mengatur nama penulis pada baris katalog */
+    margin-top: 2px;  /* memberi jarak dekat dari judul */
+    color: #615e57;  /* memberi warna abu pada nama penulis */
+    font-size: 15px;  /* mengatur ukuran nama penulis */
+    overflow-wrap: anywhere;  /* memotong kata panjang agar tidak meluber */
+}  /* menutup aturan nama penulis */
+
+.aksi-buku {  /* mengatur wadah tombol tindakan baris */
+    display: flex;  /* menyusun tombol tindakan berdampingan */
+    align-items: center;  /* menyejajarkan tombol secara vertikal */
+    gap: 6px;  /* memberi jarak rapat antar tombol */
+}  /* menutup aturan wadah tindakan */
+
+.form-hapus {  /* mengatur form hapus di dalam baris */
+    display: inline-flex;  /* membuat form mengikuti ukuran tombol */
+    margin: 0;  /* menghapus margin bawaan form */
+}  /* menutup aturan form hapus */
+
+.kosong {  /* mengatur pesan saat daftar buku kosong */
+    padding: 24px 18px;  /* memberi jarak dalam pesan kosong */
+    color: #615e57;  /* memberi warna abu pada pesan */
+}  /* menutup aturan pesan kosong */
+
+.panel-form {  /* mengatur wadah form tambah dan edit */
+    padding: 20px 22px 22px;  /* memberi jarak dalam panel form */
+    background: #ffffff;  /* memberi latar putih pada panel form */
+    border: 1px solid #d9d6ce;  /* memberi garis tepi tipis panel */
+    border-radius: 4px;  /* membuat sudut panel sedikit membulat */
+}  /* menutup aturan panel form */
+
+.pesan {  /* mengatur pesan kesalahan validasi */
+    margin-bottom: 16px;  /* memberi jarak bawah pesan */
+    padding: 9px 12px;  /* memberi jarak dalam pesan */
+    border: 1px solid #c8c5bd;  /* memberi garis tepi netral */
+    border-left: 3px solid #4d4a44;  /* memberi penanda kiri netral */
+    border-radius: 4px;  /* membuat sudut pesan sedikit membulat */
+    background: #f7f6f2;  /* memberi latar putih keabuan */
+    color: #22211e;  /* memberi warna teks hampir hitam */
+    font-size: 15px;  /* mengatur ukuran teks pesan */
+}  /* menutup aturan pesan kesalahan */
+
+.form-buku label {  /* mengatur label form buku */
+    display: block;  /* membuat label menempati baris sendiri */
+    margin-bottom: 5px;  /* memberi jarak dekat ke input */
+    color: #3d3b36;  /* memberi warna teks label */
+    font-size: 15px;  /* mengatur ukuran teks label */
+    font-weight: 600;  /* membuat teks label tebal */
+}  /* menutup aturan label form buku */
+
+.form-buku input {  /* mengatur input form buku */
+    width: 100%;  /* membuat input memenuhi lebar form */
+    min-height: 40px;  /* memberi tinggi minimal input */
+    margin-bottom: 14px;  /* memberi jarak bawah antar input */
+    padding: 8px 11px;  /* memberi jarak dalam input */
+    border: 1px solid #c8c5bd;  /* memberi garis tepi input */
+    border-radius: 4px;  /* membuat sudut input sedikit membulat */
+    background: #ffffff;  /* memberi latar putih pada input */
+    color: #22211e;  /* memberi warna teks input */
+}  /* menutup aturan input form buku */
+
+.form-buku input::placeholder {  /* mengatur teks contoh di input form */
+    color: #77736a;  /* memberi warna abu pada teks contoh */
+}  /* menutup aturan teks contoh form */
+
+.aksi-form {  /* mengatur wadah tombol form */
+    display: flex;  /* menyusun tombol form berdampingan */
+    align-items: center;  /* menyejajarkan tombol secara vertikal */
+    gap: 8px;  /* memberi jarak antar tombol form */
+    margin-top: 4px;  /* memberi jarak atas wadah tombol */
+}  /* menutup aturan wadah tombol form */
+
+@media (max-width: 520px) {  /* mengatur tampilan untuk layar sempit */
+    body {  /* mengatur halaman di layar sempit */
+        padding: 24px 12px 36px;  /* mengurangi jarak luar halaman */
+    }  /* menutup aturan halaman layar sempit */
+
+    h1 {  /* mengatur judul halaman di layar sempit */
+        font-size: 28px;  /* memperkecil ukuran judul */
+    }  /* menutup aturan judul layar sempit */
+
+    .kepala-halaman {  /* mengatur bagian judul di layar sempit */
+        margin-bottom: 18px;  /* mengurangi jarak bawah judul */
+    }  /* menutup aturan bagian judul layar sempit */
+
+    .form-cari {  /* mengatur pencarian di layar sempit */
+        padding: 12px 14px;  /* mengurangi jarak dalam pencarian */
+    }  /* menutup aturan pencarian layar sempit */
+
+    .baris-cari input {  /* mengatur input pencarian di layar sempit */
+        flex-basis: 100%;  /* membuat input memenuhi satu baris */
+    }  /* menutup aturan input pencarian layar sempit */
+
+    .baris-cari .tombol {  /* mengatur tombol pencarian di layar sempit */
+        flex: 1;  /* membagi lebar tombol secara seimbang */
+    }  /* menutup aturan tombol pencarian layar sempit */
+
+    .baris-buku {  /* mengatur baris katalog di layar sempit */
+        grid-template-columns: 24px minmax(0, 1fr);  /* menyusun nomor dan isi buku saja */
+        gap: 8px 10px;  /* merapatkan jarak antar bagian baris */
+        padding: 12px 14px;  /* mengurangi jarak dalam baris katalog */
+    }  /* menutup aturan baris katalog layar sempit */
+
+    .aksi-buku {  /* mengatur tombol tindakan di layar sempit */
+        grid-column: 2;  /* menempatkan tombol di bawah isi buku */
+    }  /* menutup aturan tombol tindakan layar sempit */
+
+    .panel-form {  /* mengatur panel form di layar sempit */
+        padding: 16px 14px 18px;  /* mengurangi jarak dalam panel form */
+    }  /* menutup aturan panel form layar sempit */
+}  /* menutup aturan layar sempit */

@@ -1,0 +1,41 @@
+<!DOCTYPE html>  {# menyatakan tipe dokumen HTML5 #}
+<html lang="id">  {# membuka dokumen dengan bahasa Indonesia #}
+<head>  {# membuka bagian kepala dokumen #}
+    <meta charset="UTF-8">  {# mengatur karakter UTF-8 #}
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  {# mengatur tampilan di perangkat mobile #}
+    <title>Edit Buku</title>  {# mengatur judul tab browser #}
+    <link rel="preconnect" href="https://fonts.googleapis.com">  {# menyiapkan koneksi ke Google Fonts #}
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>  {# menyiapkan koneksi ke file font #}
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&amp;family=Zilla+Slab:wght@500;600&amp;display=swap" rel="stylesheet">  {# memuat font Source Sans 3 dan Zilla Slab #}
+    <link rel="stylesheet" href="/static/style.css">  {# memanggil file CSS utama #}
+</head>  {# menutup bagian kepala dokumen #}
+<body>  {# membuka bagian isi halaman #}
+<main class="halaman sempit">  {# membuat wadah utama berukuran lebih sempit #}
+    <header class="kepala-halaman">  {# membuat bagian judul halaman #}
+        <div>  {# membuat wadah teks judul #}
+            <h1>Edit Buku</h1>  {# menampilkan judul halaman #}
+            <p class="keterangan">Ubah judul atau penulis buku.</p>  {# menampilkan petunjuk singkat #}
+        </div>  {# menutup wadah teks judul #}
+    </header>  {# menutup bagian judul halaman #}
+
+    <section class="panel-form">  {# membuat wadah form edit buku #}
+        {% if pesan %}  {# memeriksa apakah ada pesan kesalahan #}
+        <p class="pesan" role="alert">{{ pesan }}</p>  {# menampilkan pesan kesalahan validasi #}
+        {% endif %}  {# menutup kondisi pesan #}
+
+        <form method="post" action="/edit/{{ id }}" class="form-buku">  {# membuat form yang dikirim ke route edit #}
+            <label for="judul">Judul</label>  {# membuat label untuk input judul #}
+            <input type="text" id="judul" name="judul" value="{{ judul }}" placeholder="Masukkan judul buku" autofocus>  {# membuat input judul dan menyimpan nilai sebelumnya #}
+
+            <label for="penulis">Penulis</label>  {# membuat label untuk input penulis #}
+            <input type="text" id="penulis" name="penulis" value="{{ penulis }}" placeholder="Masukkan nama penulis">  {# membuat input penulis dan menyimpan nilai sebelumnya #}
+
+            <div class="aksi-form">  {# membuat wadah tombol form #}
+                <button type="submit" class="tombol utama">Simpan Perubahan</button>  {# membuat tombol untuk menyimpan perubahan #}
+                <a href="/" class="tombol">Kembali</a>  {# membuat tautan untuk kembali ke daftar buku #}
+            </div>  {# menutup wadah tombol form #}
+        </form>  {# menutup form edit buku #}
+    </section>  {# menutup wadah form edit buku #}
+</main>  {# menutup wadah utama halaman #}
+</body>  {# menutup bagian isi halaman #}
+</html>  {# menutup dokumen HTML #}
